@@ -25,7 +25,11 @@ builder.Services.AddCors();
 var app = builder.Build();
 app.UseCors(opt =>
 {
-    opt.AllowAnyHeader().AllowAnyMethod().AllowCredentials().WithOrigins("http://localhost:5173");
+    opt.AllowAnyHeader().AllowAnyMethod().AllowCredentials()
+    .WithOrigins("http://localhost:5173")
+    .WithOrigins("https://reactnew-portfolio.vercel.app/")
+    
+    ;
 });
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
