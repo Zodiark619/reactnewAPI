@@ -1,19 +1,54 @@
-# ASP.NET Core local configuration
-appsettings.Development.json
-appsettings.Local.json
 
-# Environment variables
-.env
-.env.*
-!.env.example
 
-# Node.js
-node_modules/
 
-# Visual Studio
-.vs/
 
-# Build output
-bin/
-obj/
-dist/
+
+# =========================
+# React / Node.js / Vite
+# =========================
+**/node_modules/
+**/dist/
+**/.vite/
+
+# =========================
+# .NET / ASP.NET Core
+# =========================
+**/bin/
+**/obj/
+**/.vs/
+**/appsettings.Development.json
+
+# =========================
+# Environment variables / Secrets
+# =========================
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets.json
+**/*.pfx
+**/*.key
+
+# =========================
+# IDE
+# =========================
+**/*.user
+**/*.suo
+**/.idea/
+
+# =========================
+# Logs / OS
+# =========================
+**/*.log
+.DS_Store
+Thumbs.db
+
+# =========================
+# Test / Coverage
+# =========================
+**/coverage/
+**/TestResults/
+.vercel
+.env*
+
+# appsettings.Development.json
+# appsettings.Local.json
