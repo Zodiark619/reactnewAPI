@@ -1,0 +1,6 @@
+@reactnewAPI_HostAddress = http://localhost:5266
+
+GET {{reactnewAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

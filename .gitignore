@@ -1,0 +1,19 @@
+# ASP.NET Core local configuration
+appsettings.Development.json
+appsettings.Local.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+
+# Visual Studio
+.vs/
+
+# Build output
+bin/
+obj/
+dist/
