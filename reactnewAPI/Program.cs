@@ -27,7 +27,7 @@ app.UseCors(opt =>
 {
     opt.AllowAnyHeader().AllowAnyMethod().AllowCredentials()
     .WithOrigins("http://localhost:5173")
-    .WithOrigins("https://reactnew-portfolio.vercel.app/")
+    .WithOrigins("https://reactnew-portfolio.vercel.app")
     
     ;
 });
