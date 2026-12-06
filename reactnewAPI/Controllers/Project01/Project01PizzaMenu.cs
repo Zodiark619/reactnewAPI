@@ -1,6 +1,6 @@
 ﻿namespace reactnewAPI.Controllers.Project01
 {
-    public class PizzaMenu
+    public class Project01PizzaMenu
     {
         public string Name { get; set; }    
         public string Ingredients { get; set; }

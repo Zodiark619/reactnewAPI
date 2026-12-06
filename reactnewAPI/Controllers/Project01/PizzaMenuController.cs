@@ -12,9 +12,9 @@ namespace reactnewAPI.Controllers.Project01
         public IActionResult GetPizzaMenu()
         {
             
-            var pizzaMenu = new List<PizzaMenu>
+            var pizzaMenu = new List<Project01PizzaMenu>
 {
-    new PizzaMenu
+    new Project01PizzaMenu
     {
         Name = "Focaccia",
         Ingredients = "Bread with italian olive oil and rosemary",
@@ -22,7 +22,7 @@ namespace reactnewAPI.Controllers.Project01
         PhotoName = "pizzas/focaccia.jpg",
         SoldOut = false
     },
-    new PizzaMenu
+    new Project01PizzaMenu
     {
         Name = "Pizza Margherita",
         Ingredients = "Tomato and mozarella",
@@ -30,7 +30,7 @@ namespace reactnewAPI.Controllers.Project01
         PhotoName = "pizzas/margherita.jpg",
         SoldOut = false
     },
-    new PizzaMenu
+    new Project01PizzaMenu
     {
         Name = "Pizza Spinaci",
         Ingredients = "Tomato, mozarella, spinach, and ricotta cheese",
@@ -38,7 +38,7 @@ namespace reactnewAPI.Controllers.Project01
         PhotoName = "pizzas/spinaci.jpg",
         SoldOut = false
     },
-    new PizzaMenu
+    new Project01PizzaMenu
     {
         Name = "Pizza Funghi",
         Ingredients = "Tomato, mozarella, mushrooms, and onion",
@@ -46,7 +46,7 @@ namespace reactnewAPI.Controllers.Project01
         PhotoName = "pizzas/funghi.jpg",
         SoldOut = false
     },
-    new PizzaMenu
+    new Project01PizzaMenu
     {
         Name = "Pizza Salamino",
         Ingredients = "Tomato, mozarella, and pepperoni",
@@ -54,7 +54,7 @@ namespace reactnewAPI.Controllers.Project01
         PhotoName = "pizzas/salamino.jpg",
         SoldOut = true
     },
-    new PizzaMenu
+    new Project01PizzaMenu
     {
         Name = "Pizza Prosciutto",
         Ingredients = "Tomato, mozarella, ham, aragula, and burrata cheese",

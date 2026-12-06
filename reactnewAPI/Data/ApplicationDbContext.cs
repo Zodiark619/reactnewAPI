@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using reactnewAPI.Controllers.Project01;
+using reactnewAPI.Controllers.Project02;
 using System.Reflection.Emit;
 
 namespace reactnewAPI.Data
@@ -16,22 +17,22 @@ namespace reactnewAPI.Data
         {
         } 
 
+        public DbSet<Project02Menu  > Project02Menu { get; set; } 
+        public DbSet<Project02Category  > Project02Category { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
             builder.Entity<IdentityRole>().HasData(
                new IdentityRole
                {
-                   Id = "idMemberRole",
-                   ConcurrencyStamp = "Member",
+                   Id = "idMemberRole", 
 
                    Name = "Member",
                    NormalizedName = "MEMBER"
                },
                new IdentityRole
                {
-                   Id = "idAdminRole",
-                   ConcurrencyStamp = "Admin",
+                   Id = "idAdminRole", 
                    Name = "Admin",
                    NormalizedName = "ADMIN"
                }
