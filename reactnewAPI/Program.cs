@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using reactnewAPI.Controllers.Project04;
 using reactnewAPI.Data;
 using Scalar.AspNetCore;
 
@@ -14,14 +15,14 @@ builder.Services.AddOpenApi();
 //{
 //    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
 //});
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//{
-//    options.UseNpgsql(builder.Configuration.GetConnectionString("Local"));
-//});
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Neon"));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Local"));
 });
+//builder.Services.AddDbContext<ApplicationDbContext>(options =>
+//{
+//    options.UseNpgsql(builder.Configuration.GetConnectionString("Neon"));
+//});
 
 builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
 {
@@ -31,6 +32,7 @@ builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddCors();
+builder.Services.AddScoped<Project04Service>();
 var app = builder.Build();
 app.UseCors(opt =>
 {

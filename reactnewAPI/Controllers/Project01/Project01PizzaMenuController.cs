@@ -5,7 +5,7 @@ namespace reactnewAPI.Controllers.Project01
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PizzaMenuController : ControllerBase
+    public class Project01PizzaMenuController : ControllerBase
     {
 
         [HttpGet]

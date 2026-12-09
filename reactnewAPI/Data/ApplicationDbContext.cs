@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using reactnewAPI.Controllers.Project01;
 using reactnewAPI.Controllers.Project02;
+using reactnewAPI.Controllers.Project03;
+using reactnewAPI.Controllers.Project04;
 using System.Reflection.Emit;
 
 namespace reactnewAPI.Data
@@ -19,6 +21,10 @@ namespace reactnewAPI.Data
 
         public DbSet<Project02Menu  > Project02Menu { get; set; } 
         public DbSet<Project02Category  > Project02Category { get; set; }
+        public DbSet<Project03Flazzcard  > Project03Flazzcard { get; set; }
+        public DbSet<Project04Product> Project04Product { get; set; }
+        public DbSet<Project04Order> Project04Order { get; set; }
+        public DbSet<Project04StockMovement> Project04StockMovement { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -39,26 +45,27 @@ namespace reactnewAPI.Data
                );
 
 
-            //builder.Entity<Product>().HasData(
-            //    new Product
-            //    {
-            //        Id = 1,
-            //        Name = "Product A",
-            //        Price = 1499
-            //    },
-            //    new Product
-            //    {
-            //        Id = 2,
-            //        Name = "Product B",
-            //        Price = 2730
-            //    },
-            //    new Product
-            //    {
-            //        Id = 3,
-            //        Name = "Product C",
-            //        Price = 500
-            //    }
-            //    );
+            builder.Entity<Project04Product>().HasData(
+                new Project04Product
+                {
+                    Id = 1,
+                    Name = "Product A Keyboard",
+                    Quantity = 10
+                },
+                
+                new Project04Product
+                {
+                    Id = 2,
+                    Name = "Product B Mouse",
+                    Quantity = 20
+                },
+                new Project04Product
+                {
+                    Id = 3,
+                    Name = "Product C Monitor",
+                    Quantity = 30
+                }
+                );
         }
     }
 }

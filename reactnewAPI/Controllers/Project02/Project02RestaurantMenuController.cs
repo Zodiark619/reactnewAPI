@@ -7,11 +7,11 @@ namespace reactnewAPI.Controllers.Project02
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class RestaurantMenuController : ControllerBase
+    public class Project02RestaurantMenuController : ControllerBase
     {
         private readonly ApplicationDbContext _dbContext;
 
-        public RestaurantMenuController(ApplicationDbContext dbContext)
+        public Project02RestaurantMenuController(ApplicationDbContext dbContext)
         {
             _dbContext = dbContext;
         }
