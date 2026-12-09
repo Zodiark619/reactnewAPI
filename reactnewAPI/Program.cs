@@ -15,14 +15,14 @@ builder.Services.AddOpenApi();
 //{
 //    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
 //});
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-{
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Local"));
-});
 //builder.Services.AddDbContext<ApplicationDbContext>(options =>
 //{
-//    options.UseNpgsql(builder.Configuration.GetConnectionString("Neon"));
+//    options.UseNpgsql(builder.Configuration.GetConnectionString("Local"));
 //});
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+{
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Neon"));
+});
 
 builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
 {
