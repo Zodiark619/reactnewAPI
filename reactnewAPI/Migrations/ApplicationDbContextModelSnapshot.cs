@@ -403,6 +403,83 @@ namespace reactnewAPI.Migrations
                     b.ToTable("Project04StockMovement");
                 });
 
+            modelBuilder.Entity("reactnewAPI.Controllers.Project05.Project05Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("PaymentIntentId")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Project05Order");
+                });
+
+            modelBuilder.Entity("reactnewAPI.Controllers.Project05.Project05Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Project05Product");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Cucumber Snack A",
+                            Price = 10m,
+                            Stock = 100
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Octopus Snack B",
+                            Price = 23m,
+                            Stock = 100
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Salty Snack C",
+                            Price = 4m,
+                            Stock = 100
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -479,6 +556,17 @@ namespace reactnewAPI.Migrations
             modelBuilder.Entity("reactnewAPI.Controllers.Project04.Project04StockMovement", b =>
                 {
                     b.HasOne("reactnewAPI.Controllers.Project04.Project04Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("reactnewAPI.Controllers.Project05.Project05Order", b =>
+                {
+                    b.HasOne("reactnewAPI.Controllers.Project05.Project05Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
